@@ -5,6 +5,7 @@ Global configuration for Mini Redis.
 """
 
 from pathlib import Path
+import os
 
 # ==========================================================
 # Project Paths
@@ -12,7 +13,8 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 
-DATA_DIR = BASE_DIR / "data"
+# Railway volumes can be mounted at /data. Locally, keep data beside the project.
+DATA_DIR = Path(os.getenv("MINI_REDIS_DATA_DIR", str(BASE_DIR / "data")))
 LOG_DIR = DATA_DIR / "logs"
 
 DATA_DIR.mkdir(exist_ok=True)
@@ -32,9 +34,13 @@ LOG_FILE = LOG_DIR / "server.log"
 # Network
 # ==========================================================
 
-HOST = "127.0.0.1"
+HOST = os.getenv("MINI_REDIS_HOST", "0.0.0.0")
 
-PORT = 6379
+# Raw TCP port used by the Mini-Redis protocol. Railway TCP Proxy should target this port.
+PORT = int(os.getenv("MINI_REDIS_TCP_PORT", "6379"))
+
+# HTTP port is provided by Railway for the browser/API service.
+HTTP_PORT = int(os.getenv("PORT", "8000"))
 
 BUFFER_SIZE = 4096
 

@@ -20,6 +20,7 @@ Features
 import socket
 import threading
 import time
+import os
 
 from config import (
     HOST,
@@ -27,6 +28,7 @@ from config import (
     BUFFER_SIZE,
     MAX_CONNECTIONS,
     TTL_CLEANUP_INTERVAL,
+    HTTP_PORT,
 )
 
 from database import MiniRedisDB
@@ -35,6 +37,7 @@ from parser import CommandParser
 from protocol import RESP
 
 import logger
+from web import configure as configure_web, start_http
 
 
 # ==========================================================
@@ -240,6 +243,12 @@ class MiniRedisServer:
             raise
 
         self.running = True
+
+        # --------------------------------------------------
+        # Start HTTP demo/API
+        # --------------------------------------------------
+
+        self.start_http()
 
         # --------------------------------------------------
         # Start TTL cleanup thread
@@ -654,6 +663,27 @@ class MiniRedisServer:
             return len(
                 self.clients
             )
+
+    # ======================================================
+    # HTTP DEMO
+    # ======================================================
+
+    def start_http(self):
+        """Start the browser/API service on Railway's HTTP port."""
+        configure_web(self)
+        thread = threading.Thread(
+            target=lambda: web_app.run(
+                host="0.0.0.0",
+                port=HTTP_PORT,
+                debug=False,
+                use_reloader=False,
+            ),
+            name="HTTP-Demo",
+            daemon=True,
+        )
+        thread.start()
+        print(f"HTTP demo listening on 0.0.0.0:{HTTP_PORT}")
+
 
 
 # ==========================================================

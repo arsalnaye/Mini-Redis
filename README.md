@@ -66,3 +66,51 @@ Mini Redis demonstrates the core concepts behind a Redis-style database, includi
                 |   TTL    |  |   AOF    |
                 | Expiry   |  |Persistence|
                 +----------+  +----------+
+## Live deployment (Railway)
+
+This project can expose both interfaces from one Railway service:
+
+- **Browser/API:** Railway HTTPS domain → the Flask web demo
+- **TCP:** Railway TCP Proxy → Mini-Redis on internal port `6379`
+
+Railway supports HTTP and TCP exposure on the same service. Create a TCP Proxy targeting
+the internal `6379` port, then generate the normal HTTPS domain for the service.
+
+### Environment variables
+
+```text
+MINI_REDIS_HOST=0.0.0.0
+MINI_REDIS_TCP_PORT=6379
+MINI_REDIS_DATA_DIR=/data
+```
+
+Railway provides `PORT` automatically for the HTTP service.
+
+### Railway volume
+
+For persistence across deployments/restarts, attach a Railway Volume and mount it at:
+
+```text
+/data
+```
+
+### TCP client
+
+After Railway gives you a TCP proxy such as:
+
+```text
+example.proxy.rlwy.net:12345
+```
+
+run the client with those host/port values, or set:
+
+```text
+MINI_REDIS_HOST=example.proxy.rlwy.net
+MINI_REDIS_TCP_PORT=12345
+```
+
+### Security note
+
+This demo has no authentication or TLS at the Mini-Redis protocol layer. Do not expose
+sensitive data or use it as a production Redis replacement without adding authentication,
+encryption, rate limiting, and other hardening.
