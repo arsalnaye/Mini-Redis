@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="Explore Mini Redis, a lightweight Redis-inspired in-memory key-value store." />
+  <title>Mini Redis — Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top" aria-label="Mini Redis home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span><strong>mini<span class="brand-accent">redis</span></strong><small>KEY-VALUE ENGINE</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-scroll="console-panel"><span class="nav-icon">⌘</span> Command console <span class="nav-dot"></span></button>
+      <button class="nav-item" data-scroll="keys-panel"><span class="nav-icon">▦</span> Key explorer</button>
+      <div class="side-label commands-label">QUICK COMMANDS</div>
+      <div class="quick-list">
+        <button data-command="PING"><code>PING</code><span>Check connection</span></button>
+        <button data-command="DBSIZE"><code>DBSIZE</code><span>Count keys</span></button>
+        <button data-command="KEYS"><code>KEYS</code><span>List all keys</span></button>
+        <button data-command="INFO"><code>INFO</code><span>Server information</span></button>
+        <button data-command="HELP"><code>HELP</code><span>Command reference</span></button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="github-card">
+          <div class="github-top"><span class="github-symbol">⌘</span><span class="github-status">OPEN SOURCE</span></div>
+          <strong>Built from the ground up.</strong>
+          <p>A lightweight Redis-inspired store with TCP networking and AOF persistence.</p>
+          <a href="https://github.com/arsalnaye/Mini-Redis" target="_blank" rel="noreferrer">Explore source code <span>↗</span></a>
+        </div>
+        <div class="sidebar-foot"><span class="green-dot"></span> Local demo environment <span class="version">v1.0.0</span></div>
+      </div>
+    </aside>
+
+    <main id="top" class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong>Command console</strong></div>
+        <div class="topbar-right"><span class="env-pill"><span class="green-dot"></span> DEMO INSTANCE</span><a class="repo-link" href="https://github.com/arsalnaye/Mini-Redis" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+      </header>
+
+      <section class="page-intro">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> DEVELOPER PLAYGROUND</div>
+          <h1>Your data.<br><span>Your commands.</span></h1>
+          <p class="intro-copy">A hands-on look at Mini Redis — a custom in-memory key-value store built with Python, TCP sockets, and append-only persistence.</p>
+        </div>
+        <div class="intro-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="cube"><i></i><i></i><i></i><b>R</b></div><span class="art-tag tag-a">TCP</span><span class="art-tag tag-b">AOF</span><span class="art-tag tag-c">KV</span></div>
+      </section>
+
+      <section class="stats-grid" aria-label="Instance statistics">
+        <article class="stat-card"><div class="stat-top"><span>Stored keys</span><span class="stat-icon purple">▦</span></div><div class="stat-value" id="stat-keys">—</div><div class="stat-foot"><span class="tiny-dot purple-dot"></span> Current database size</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Engine status</span><span class="stat-icon green">⌁</span></div><div class="stat-value status-value"><span class="green-dot"></span><span id="stat-status">Connecting</span></div><div class="stat-foot">HTTP adapter available</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Uptime</span><span class="stat-icon blue">◷</span></div><div class="stat-value" id="stat-uptime">—</div><div class="stat-foot">Since demo process started</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Last command</span><span class="stat-icon orange">⌘</span></div><div class="stat-value last-command" id="stat-last">—</div><div class="stat-foot"><span id="stat-latency">Ready when you are</span></div></article>
+      </section>
+
+      <div class="workspace-grid">
+        <section class="panel console-panel" id="console-panel">
+          <div class="panel-header"><div><div class="panel-kicker">INTERACTIVE TERMINAL</div><h2>Command console</h2></div><span class="panel-chip"><span class="green-dot"></span> Ready</span></div>
+          <p class="panel-description">Run Redis-style commands against the live demo engine. Try <code>SET language Python</code> and then <code>GET language</code>.</p>
+          <div class="terminal-window">
+            <div class="terminal-bar"><div class="window-controls"><i></i><i></i><i></i></div><span>mini-redis — shell</span><button id="clear-terminal" class="terminal-clear">Clear output</button></div>
+            <div id="terminal-output" class="terminal-output" aria-live="polite">
+              <div class="welcome-line"><span class="terminal-check">✓</span> Connected to Mini Redis demo console.</div>
+              <div class="welcome-muted">Type a command below, or choose a quick command from the sidebar.</div>
+              <div class="sample-command"><span class="prompt">redis&gt;</span> <span>PING</span><span class="sample-result">PONG</span></div>
+            </div>
+            <form id="command-form" class="command-form" autocomplete="off"><label for="command-input" class="prompt">redis&gt;</label><input id="command-input" name="command" placeholder="Enter a command… e.g. SET name Redis" spellcheck="false" required maxlength="2000"/><button id="run-button" type="submit"><span>Run command</span><span>↵</span></button></form>
+          </div>
+          <div class="command-hints"><span><kbd>Enter</kbd> to execute</span><span><kbd>↑</kbd><kbd>↓</kbd> command history</span><span>Use quotes for values with spaces</span></div>
+          <div class="examples"><span class="examples-label">TRY AN EXAMPLE</span><button data-command='SET framework "Fast API"'>SET value</button><button data-command="GET framework">GET value</button><button data-command="INCR visits">INCR counter</button><button data-command="EXPIRE framework 60">Set TTL</button></div>
+        </section>
+
+        <section class="panel keys-panel" id="keys-panel">
+          <div class="panel-header"><div><div class="panel-kicker">IN-MEMORY STORAGE</div><h2>Key explorer</h2></div><button id="refresh-keys" class="icon-button" title="Refresh keys" aria-label="Refresh keys">↻</button></div>
+          <div class="keys-toolbar"><span id="key-count-label">0 keys</span><button id="refresh-label">Refresh data ↻</button></div>
+          <div class="key-table-wrap"><table class="key-table"><thead><tr><th>KEY</th><th>VALUE</th><th>TYPE</th></tr></thead><tbody id="key-table-body"><tr><td colspan="3" class="empty-state">Loading database…</td></tr></tbody></table></div>
+          <div class="keys-footer"><span><span class="green-dot"></span> Live database snapshot</span><span id="key-updated">Waiting for data</span></div>
+          <div class="storage-note"><span class="note-icon">i</span><p><strong>About this demo</strong><br>Data lives in this running instance. Use <code>SET</code>, <code>GET</code>, <code>DEL</code>, and <code>TTL</code> to explore key-value operations.</p></div>
+        </section>
+      </div>
+
+      <section class="bottom-strip"><div class="bottom-icon">⌘</div><div><strong>Under the hood</strong><p>Thread-per-client TCP server · Redis Serialization Protocol (RESP) · TTL expiration · Append-only file persistence</p></div><a href="https://github.com/arsalnaye/Mini-Redis" target="_blank" rel="noreferrer">View architecture in GitHub <span>↗</span></a></section>
+      <footer class="footer"><span>MINI REDIS <span class="footer-dot">•</span> DEVELOPER DEMO</span><span>Built to explore how Redis-style storage works.</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
